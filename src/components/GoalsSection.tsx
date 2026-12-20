@@ -249,37 +249,39 @@ export function GoalsSection({
                   </span>
                 </div>
 
-                <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[#EEF2F5]">
-                  <motion.div
-                    initial={false}
-                    animate={{ width: `${Math.min(100, Math.max(0, goal.progress))}%` }}
-                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    className="h-full rounded-full"
-                    style={{
-                      background: isDone
-                        ? 'linear-gradient(90deg, #F8E8AE 0%, #6D9FC5 100%)'
-                        : 'linear-gradient(90deg, #B9D9F2 0%, #6D9FC5 100%)',
+                <div className="relative flex h-5 items-center">
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#EEF2F5]">
+                    <motion.div
+                      initial={false}
+                      animate={{ width: `${Math.min(100, Math.max(0, goal.progress))}%` }}
+                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                      className="h-full rounded-full"
+                      style={{
+                        background: isDone
+                          ? 'linear-gradient(90deg, #F8E8AE 0%, #6D9FC5 100%)'
+                          : 'linear-gradient(90deg, #B9D9F2 0%, #6D9FC5 100%)',
+                      }}
+                    />
+                  </div>
+
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={1}
+                    value={goal.progress}
+                    aria-label={`Update progress for ${goal.title}`}
+                    onChange={(e) => {
+                      const val = Number(e.target.value);
+                      onUpdateGoal({
+                        ...goal,
+                        progress: val,
+                        completed: val >= 100,
+                      });
                     }}
+                    className="absolute inset-0 h-full w-full cursor-pointer appearance-none bg-transparent accent-[#6D9FC5] opacity-80 transition-opacity hover:opacity-100"
                   />
                 </div>
-
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  step={5}
-                  value={goal.progress}
-                  aria-label={`Update progress for ${goal.title}`}
-                  onChange={(e) => {
-                    const val = Number(e.target.value);
-                    onUpdateGoal({
-                      ...goal,
-                      progress: val,
-                      completed: val >= 100,
-                    });
-                  }}
-                  className="mt-2 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-transparent accent-[#6D9FC5] opacity-65 transition-opacity hover:opacity-100"
-                />
               </div>
             </motion.article>
           );

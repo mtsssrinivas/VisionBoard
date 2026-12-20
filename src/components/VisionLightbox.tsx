@@ -90,6 +90,9 @@ export function VisionLightbox({
           {/* Modal Card */}
           <motion.div
             key={vision.id}
+            role="dialog"
+            aria-modal="true"
+            aria-label={vision.title}
             initial={{ opacity: 0, scale: 0.95, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
